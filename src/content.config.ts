@@ -46,6 +46,10 @@ const portfolio = defineCollection({
     title: z.string(),
     description: z.string(),
     image: imagePath,
+    // Optional looping video shown at the top of the case study instead of the image.
+    // Files live in public/video/, e.g. "/video/client-hero.mp4". The image is still used for cards and sharing.
+    video: z.string().regex(/^\/video\/.+\.mp4$/, 'Video paths look like "/video/client-hero.mp4"').optional(),
+    videoPoster: z.string().regex(/^\/video\//).optional(),
     date: z.coerce.date(),
     featured: z.boolean().default(false),
     categories: z.array(z.string()).default([]),

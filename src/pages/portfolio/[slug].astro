@@ -39,7 +39,15 @@ const headline = words.length > 1 ? `${words.slice(0, -1).join(" ")} *${words.at
       )
     }
   </PageHero>
-  <div class="cs-img rv"><Img src={d.image} alt={`${d.title} website`} sizes="(min-width: 1280px) 1232px, 100vw" loading="eager" /></div>
+  {
+    d.video ? (
+      <div class="cs-img rv">
+        <video class="cs-video" src={d.video} poster={d.videoPoster} autoplay muted loop playsinline preload="metadata" aria-label={`${d.title} website opening animation`} />
+      </div>
+    ) : (
+      <div class="cs-img rv"><Img src={d.image} alt={`${d.title} website`} sizes="(min-width: 1280px) 1232px, 100vw" loading="eager" /></div>
+    )
+  }
   <div class="page-body"><article class="art"><Content components={mdxComponents} /><AuthorBox label="Project by" /></article></div>
   {
     sector && (
@@ -58,3 +66,13 @@ const headline = words.length > 1 ? `${words.slice(0, -1).join(" ")} *${words.at
   </section>
   <CtaSlab title="Want results like *these?*" lede="Tell me about your business and what you need your website to do. I'll tell you honestly how I'd approach it." />
 </Base>
+
+<script>
+  // Respect reduced-motion settings: hold the case study video on its first frame.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLVideoElement>(".cs-video").forEach((v) => {
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
+  }
+</script>
